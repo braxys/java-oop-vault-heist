@@ -35,15 +35,36 @@ npm start          # default http://localhost:3001
 
 Build produksi menyajikan frontend dari `dist/` dan API dari proses yang sama.
 
+### Deploy ke Railway
+
+Railway **Free plan** ($0, tanpa kartu kredit) bisa menjalankan proyek ini, dengan
+satu catatan penting: service Free **tidur setelah 5–10 menit tanpa traffic** dan
+bangun saat ada request berikutnya. Untuk kelas, pilih **Hobby ($5/bulan)** agar
+selalu hidup. Lihat [DEPLOY.md](DEPLOY.md) untuk langkah lengkapnya.
+
+Cara tercepat:
+
+1. Push repo ke GitHub (sudah dilakukan).
+2. Di Railway: **New Project → Deploy from GitHub repo** → pilih repo ini.
+   Railway otomatis mendeteksi `railway.json` + `Dockerfile`.
+3. Set variabel `ADMIN_KEY` (jangan pakai default).
+4. Generate domain di tab **Settings → Networking**.
+
+Tidak perlu build command manual: image sudah memuat Node + JDK, dan server
+mengompilasi engine Java sendiri saat start.
+
 ### Environment
 
 | Variabel | Default | Fungsi |
 |---|---|---|
-| `PORT` | `3001` | Port backend (dipakai juga oleh proxy Vite saat `npm run dev`) |
+| `PORT` | `3001` | Port backend (Railway meng-inject otomatis) |
 | `VAULT_SERVER_PORT` | ikut `PORT` | Target proxy Vite bila dijalankan terpisah |
 | `ADMIN_KEY` | `asprak2026` | Kunci panel admin (header `x-admin-key`) |
 | `BASE_URL` | deteksi otomatis | Target skrip uji (`test:e2e`, `test:socket`, `test:ui`) |
 | `FRONTEND_URL` | deteksi otomatis | Target `login-flow-test` |
+
+> **Wajib di produksi:** set `ADMIN_KEY` lewat environment variable. Nilai default
+> hanya untuk demo lokal.
 
 Menjalankan manual dengan port tertentu:
 

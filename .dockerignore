@@ -1,0 +1,25 @@
+# Jangan kirim artefak lokal ke build context.
+# Build di dalam image harus dari kondisi bersih: kalau dist/ atau *.class dari
+# host ikut, image bisa memuat bundle basi atau kelas hasil JDK yang berbeda.
+
+node_modules
+dist
+sandbox
+.verify
+
+# Hasil kompilasi Java (dibuat ulang oleh server saat start).
+engine/*.class
+engine/models/*.class
+
+# Metadata VCS & dokumen yang tidak diperlukan runtime.
+.git
+.gitignore
+.gitattributes
+.superpowers
+docs
+
+# Konfigurasi lokal / rahasia.
+.env
+.env.*
+*.log
+.DS_Store
