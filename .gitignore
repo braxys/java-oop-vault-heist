@@ -1,0 +1,9 @@
+node_modules/
+dist/
+engine/*.class
+sandbox/
+.verify/
+*.log
+.env
+.env.local
+.DS_Store

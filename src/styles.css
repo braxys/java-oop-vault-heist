@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+   Palet tema. Nilai ditulis sebagai triplet RGB agar Tailwind bisa memakai
+   modifier opacity (mis. bg-vault-surface/60). Tambah tema baru = tambah blok
+   [data-theme='...'] di sini, tanpa menyentuh satu pun komponen.
+   --------------------------------------------------------------------------- */
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --vault-bg: 9 9 11;
+  --vault-surface: 18 18 21;
+  --vault-elevated: 24 24 27;
+  --vault-line: 39 39 42;
+  --vault-text: 244 244 245;
+  --vault-muted: 161 161 170;
+  --vault-success: 16 185 129;
+  --vault-info: 6 182 212;
+  --vault-danger: 239 68 68;
+  --vault-warn: 245 158 11;
+  --vault-editor: 11 11 14;
+  --vault-editor-text: 228 228 231;
+  --vault-gutter: 113 113 122;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --vault-bg: 248 250 252;
+  --vault-surface: 255 255 255;
+  --vault-elevated: 241 245 249;
+  --vault-line: 203 213 225;
+  --vault-text: 15 23 42;
+  --vault-muted: 71 85 105;
+  --vault-success: 5 150 105;
+  --vault-info: 8 145 178;
+  --vault-danger: 220 38 38;
+  --vault-warn: 180 83 9;
+  --vault-editor: 255 255 255;
+  --vault-editor-text: 15 23 42;
+  --vault-gutter: 100 116 139;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: rgb(var(--vault-bg));
+  color: rgb(var(--vault-text));
+  font-family: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-feature-settings: 'cv11', 'ss01';
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+::selection {
+  background: rgb(var(--vault-info) / 0.35);
+}
+
+/* Scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--vault-line)) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgb(var(--vault-line));
+  border: 2px solid rgb(var(--vault-bg));
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@layer components {
+  .panel {
+    @apply border border-vault-line bg-vault-surface;
+  }
+  .panel-head {
+    @apply flex items-center justify-between border-b border-vault-line px-4 py-2.5;
+  }
+  .label-mono {
+    @apply font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-vault-muted;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 border px-3 py-2 font-mono text-xs font-medium uppercase tracking-wider transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-primary {
+    @apply btn border-vault-success/50 bg-vault-success/10 text-vault-success hover:bg-vault-success/20;
+  }
+  .btn-ghost {
+    @apply btn border-vault-line bg-transparent text-vault-muted hover:border-vault-muted hover:text-vault-text;
+  }
+  .btn-danger {
+    @apply btn border-vault-danger/50 bg-vault-danger/10 text-vault-danger hover:bg-vault-danger/20;
+  }
+  .input {
+    @apply w-full border border-vault-line bg-vault-bg px-3 py-2.5 font-mono text-sm text-vault-text outline-none transition-colors placeholder:text-vault-muted/60 focus:border-vault-info/70;
+  }
+  .tag {
+    @apply inline-flex items-center gap-1 border px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider;
+  }
+  .grid-lines {
+    background-image: linear-gradient(to right, rgb(var(--vault-line) / 0.55) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(var(--vault-line) / 0.55) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+}

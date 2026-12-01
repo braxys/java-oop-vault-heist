@@ -1,0 +1,46 @@
+{
+  "name": "vault-heist",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vault Heist: PBO Edition - live Java OOP competition platform",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:server": "tsx watch src/server/index.ts",
+    "dev:client": "vite",
+    "build": "vite build",
+    "start": "cross-env NODE_ENV=production tsx src/server/index.ts",
+    "typecheck": "tsc --noEmit",
+    "engine:build": "node scripts/build-engine.mjs",
+    "test:layers": "node scripts/test-layers.mjs",
+    "test:no-anonymous": "node scripts/test-no-anonymous.mjs",
+    "test:e2e": "node scripts/e2e-test.mjs",
+    "test:socket": "node scripts/socket-test.mjs",
+    "test:ui": "node scripts/ui-test.mjs",
+    "seed:demo": "node scripts/seed-demo.mjs",
+    "test:all": "npm run test:layers && npm run test:no-anonymous && npm run typecheck"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "framer-motion": "^12.23.12",
+    "lucide-react": "^0.468.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-router-dom": "^7.1.1",
+    "socket.io": "^4.8.1",
+    "socket.io-client": "^4.8.1"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.0.2",
+    "@types/react-dom": "^19.0.2",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "cross-env": "^7.0.3",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7"
+  }
+}
