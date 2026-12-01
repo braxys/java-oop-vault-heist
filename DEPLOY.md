@@ -78,9 +78,21 @@ Lalu buka domain itu di browser. Login sebagai peserta, minta asprak menekan
 
 | File | Fungsi |
 |---|---|
-| `Dockerfile` | Node 22 + OpenJDK 17, `npm ci`, `npm run build`, `npm start` |
+| `Dockerfile` | Multi-stage: stage build (Node 22 + semua deps, `vite build`), stage runtime (Node 22 + OpenJDK 17 + `npm ci --omit=dev` + `dist/`) |
 | `.dockerignore` | mencegah `dist/`, `sandbox/`, `*.class` lokal ikut ke image |
 | `railway.json` | builder Dockerfile, healthcheck `/api/health`, restart on failure |
+
+Dockerfile sengaja **multi-stage**, bukan satu stage dengan `npm prune`. Dua bug
+produksi pernah terjadi dan keduanya berasal dari pemangkasan dependensi:
+
+1. `ENV NODE_ENV=production` sebelum `npm ci` → npm melewati `devDependencies` →
+   `vite` tidak terpasang → build gagal dengan `sh: 1: vite: not found`.
+2. `npm prune --omit=dev` di stage yang sama → shim `node_modules/.bin` tidak
+   dibuat ulang → `tsx` tidak bisa dipanggil saat start.
+
+Multi-stage menghindari keduanya: stage build memasang **semua** dependensi,
+stage runtime melakukan `npm ci --omit=dev` dari nol sehingga npm membuat shim
+bin dengan benar.
 
 Server mengompilasi engine Java **saat start** (`ensureEngineCompiled`). Kalau
 `javac` tidak ada, server menolak start dengan exit code 1 — jadi kegagalan
